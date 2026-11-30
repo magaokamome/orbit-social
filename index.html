@@ -908,6 +908,12 @@ function doSearch(q){state.searchTerm=q||'';state.view='explore';state.searchFil
 async function makeConversation(id){
  if(!requireAuth()||!id||id===state.authProfileId)return;
  try{
+  const recipients=await supabaseClient.rpc('get_dm_recipients');
+  if(recipients.error)throw recipients.error;
+  if(!(recipients.data||[]).some(profile=>profile.id===id)){
+   toast('このユーザーはメッセージを受信できません。');
+   return;
+  }
   const mine=await supabaseClient.from('conversation_members').select('conversation_id').eq('user_id',state.authProfileId).order('joined_at',{ascending:false}).limit(100);
   if(mine.error)throw mine.error;
   const ids=(mine.data||[]).map(x=>x.conversation_id);let conversationId=null;
@@ -1107,8 +1113,12 @@ async function action(el,event){
  case'select-chat':state.selectedChat=id;render();break;
  case'new-message':{
   if(!requireAuth())break;
-  const people=state.users.filter(u=>u.id!==me().id);
-  openModal('<div class="modal-head"><button class="icon-btn" data-action="close-modal" aria-label="閉じる">'+ico('close')+'</button><h2>新しいメッセージ</h2></div><div class="people-list">'+people.map(u=>'<button class="suggestion" data-action="start-chat" data-id="'+esc(u.id)+'">'+avatar(u,'sm')+'<span class="suggestion-info"><strong>'+esc(u.name)+'</strong><small>@'+esc(u.handle)+'</small></span></button>').join('')+'</div>',{label:'新しいメッセージ'});
+  const recipients=await supabaseClient.rpc('get_dm_recipients');
+  if(recipients.error){toast(supaMessage(recipients.error));break}
+  const eligibleIds=new Set((recipients.data||[]).map(profile=>profile.id));
+  const people=state.users.filter(u=>u.id!==me().id&&eligibleIds.has(u.id));
+  const peopleHtml=people.length?people.map(u=>'<button class="suggestion" data-action="start-chat" data-id="'+esc(u.id)+'">'+avatar(u,'sm')+'<span class="suggestion-info"><strong>'+esc(u.name)+'</strong><small>@'+esc(u.handle)+'</small></span></button>').join(''):'<div class="empty"><h2>メッセージできるユーザーがいません</h2><p>会話できるアカウントが増えると、ここに表示されます。</p></div>';
+  openModal('<div class="modal-head"><button class="icon-btn" data-action="close-modal" aria-label="閉じる">'+ico('close')+'</button><h2>新しいメッセージ</h2></div><div class="people-list">'+peopleHtml+'</div>',{label:'新しいメッセージ'});
   break;
  }
  case'start-chat':closeModal();await makeConversation(id);break;
