@@ -11,7 +11,7 @@ https://magaokamome.github.io/orbit-social/
 - フロントエンド: GitHub Pages（静的HTML / CSS / JavaScript）
 - データベース: Supabase PostgreSQL
 - 認証: Supabase Auth（メールアドレス / パスワード）
-- リアルタイム: Supabase Realtime（投稿、フォロー、いいね、リポスト、通知、DM）
+- リアルタイム: Supabase Realtime（投稿、フォロー、通知、DM。いいね・リポスト・投票の集計変更は投稿行の更新を通じて反映）
 - 画像アップロード: 無効（画像ファイルはSupabase Storageへ保存しません）
 
 ## Supabase
@@ -46,7 +46,7 @@ https://magaokamome.github.io/orbit-social/
 - GitHub Pagesは静的ファイルのみを配信し、Actionsによるビルドを追加しません。
 - Supabase Storageは使用しません。
 - 画像や動画のアップロードは無効です。
-- データ取得は必要なテーブルに限定し、投稿一覧は最大200件を取得します。
+- データ取得は必要なテーブルに限定し、投稿一覧は50件単位のカーソルページングで追加取得します。
 - Realtimeは必要なテーブルだけを購読します。
 - Supabaseのsecret/service_roleキーをフロントエンドへ置きません。
 
