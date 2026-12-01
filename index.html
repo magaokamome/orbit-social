@@ -757,7 +757,8 @@ function renderLegalPage(page){
 }
 const ROUTABLE_VIEWS=new Set(['home','explore','notifications','messages','bookmarks','lists','profile','settings','terms','privacy','cookies','accessibility','about']);
 function viewFromHash(){
- const raw=decodeURIComponent((location.hash||'').replace(/^#/,''));
+ let raw='';
+ try{raw=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim()}catch{return null}
  if(!raw)return 'home';
  return ROUTABLE_VIEWS.has(raw)?raw:null;
 }
