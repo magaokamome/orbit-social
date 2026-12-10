@@ -1181,7 +1181,7 @@ async function action(el,event){
   case'delete-post':{
   if(!requireAuth())break;
   if(!confirm('このポストを削除しますか？'))break;
-  const result=await supabaseClient.from('posts').delete().eq('id',id);
+  const result=await supabaseClient.from('posts').delete().eq('id',id).eq('author_id',state.authProfileId);
   if(result.error){toast(supaMessage(result.error));break}
   closeModal();await refreshAppData();
   if(state.view==='post')goBack();else render();
