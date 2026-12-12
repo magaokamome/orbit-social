@@ -579,7 +579,7 @@ function showLoadError(error){
  }
  let refreshTimer=null;
 function scheduleRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>refreshAppData().catch(console.error),500)}
-const user=id=>state.users.find(u=>u.id===id)||state.users[0]||{id:'',name:'Lime2',handle:'lime2',bio:'',color:'#8298aa',initial:'O',followers:0,following:0};
+const user=id=>state.users.find(u=>u.id===id)||{id:id||'',name:'Lime2',handle:'lime2',bio:'',color:'#8298aa',initial:'O',followers:0,following:0};
 const me=()=>user(state?.authProfileId||'demo-me');
 const isFollowing=id=>state.following.includes(id);
 const save=()=>{};
