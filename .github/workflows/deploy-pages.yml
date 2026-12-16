@@ -1,0 +1,59 @@
+name: Build and publish Lime2
+
+on:
+  push:
+    branches: [main, redesign-claude]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lime2-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Unpack the Claude redesign source
+        run: |
+          mkdir -p /tmp/lime2-source
+          cat .github/lime2-redesign-source.tar.gz.part-* > /tmp/lime2-redesign-source.tar.gz
+          tar -xzf /tmp/lime2-redesign-source.tar.gz -C /tmp/lime2-source
+          cp -R /tmp/lime2-source/. .
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Type check and build
+        run: npm run build
+
+      - name: Prepare GitHub Pages fallback
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - name: Publish source and static bundle to the main-branch root
+        if: github.ref == 'refs/heads/main'
+        run: |
+          rm -rf assets
+          cp -R dist/. .
+          rm -f .github/lime2-redesign-source.tar.gz .github/lime2-redesign-source.tar.gz.part-*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No published file changes."
+            exit 0
+          fi
+          git commit -m "build: publish Lime2 Pages bundle [skip ci]"
+          git push
