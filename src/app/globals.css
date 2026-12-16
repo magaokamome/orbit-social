@@ -219,3 +219,104 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+  Code workspace（/code）
+  ------------------------------------------------------------
+  モノクロ基調・余白広め・大きな角丸の入力欄。既存の Lime2 トークンをこの範囲だけ上書きします。
+*/
+.vibe {
+  --background: 48 33% 98%;
+  --foreground: 0 0% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+  --muted: 43 30% 95%;
+  --muted-foreground: 0 0% 42%;
+  --subtle: 45 30% 96.5%;
+  --border: 48 14% 90%;
+  --input: 48 10% 82%;
+  --primary: 0 0% 11%;
+  --primary-hover: 0 0% 24%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 11%;
+  --secondary-hover: 0 0% 24%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 43 30% 93%;
+  --accent-foreground: 0 0% 11%;
+  --link: 0 0% 11%;
+  --ring: 0 0% 40%;
+  --destructive: 0 65% 46%;
+  --success: 152 55% 32%;
+  --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.04), 0 8px 24px -12px hsl(0 0% 0% / 0.12);
+  --vibe-add: 145 55% 38%;
+  --vibe-del: 0 65% 50%;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+@media (prefers-color-scheme: dark) {
+  .vibe {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 93%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 62%;
+    --subtle: 0 0% 9%;
+    --border: 0 0% 17%;
+    --input: 0 0% 26%;
+    --primary: 0 0% 96%;
+    --primary-hover: 0 0% 82%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 96%;
+    --secondary-hover: 0 0% 82%;
+    --secondary-foreground: 0 0% 7%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 93%;
+    --link: 0 0% 93%;
+    --ring: 0 0% 60%;
+    --destructive: 0 70% 62%;
+    --success: 152 55% 52%;
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.5);
+    --vibe-add: 145 50% 55%;
+    --vibe-del: 0 70% 66%;
+  }
+}
+
+.vibe .font-code {
+  font-family: var(--font-mono);
+}
+
+.vibe-glow {
+  background-image:
+    radial-gradient(40% 55% at 30% 100%, hsl(215 95% 70% / 0.28), transparent 70%),
+    radial-gradient(40% 55% at 70% 100%, hsl(20 95% 68% / 0.26), transparent 70%),
+    radial-gradient(45% 50% at 50% 110%, hsl(330 90% 72% / 0.24), transparent 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .vibe-glow {
+    background-image:
+      radial-gradient(40% 55% at 30% 100%, hsl(215 90% 55% / 0.22), transparent 70%),
+      radial-gradient(40% 55% at 70% 100%, hsl(20 90% 55% / 0.18), transparent 70%),
+      radial-gradient(45% 50% at 50% 110%, hsl(330 85% 55% / 0.18), transparent 70%);
+  }
+}
+
+@keyframes vibe-shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+.vibe-shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted-foreground)) 40%, hsl(var(--foreground)) 50%, hsl(var(--muted-foreground)) 60%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vibe-shimmer 1.8s linear infinite;
+}

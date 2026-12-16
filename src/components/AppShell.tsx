@@ -6,6 +6,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import {
   Bell,
   Bookmark,
+  CodeXml,
   Home,
   List,
   LogIn,
@@ -38,6 +39,7 @@ function useNavItems() {
     { href: "/messages", label: "メッセージ", icon: Mail },
     { href: "/bookmarks", label: "ブックマーク", icon: Bookmark },
     { href: "/lists", label: "リスト", icon: List },
+    { href: "/code", label: "コード", icon: CodeXml },
     { href: me ? `/u/${me.handle}` : "/settings", label: "プロフィール", icon: User, profile: true },
     { href: "/settings", label: "設定", icon: Settings },
   ];
@@ -133,16 +135,17 @@ function AccountMenu({ open, onClose }: { open: boolean; onClose: () => void }) 
 }
 
 /* ------------------------------------------------------------ Left nav */
-function LeftNav() {
+function LeftNav({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
   const items = useNavItems();
   const { me, authUser, openCompose, openAuth, ready } = useApp();
   const [accountOpen, setAccountOpen] = useState(false);
+  const wide = !compact;
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col px-2 py-3 sm:flex xl:w-64 xl:px-3" aria-label="メインナビゲーション">
-      <Link href="/" className="mb-2 flex h-12 items-center gap-2.5 rounded-full px-2.5 transition-colors hover:bg-muted xl:px-3" aria-label="Lime2 ホーム">
-        <Brand showName={false} className="xl:hidden" />
-        <Brand className="hidden xl:inline-flex" />
+    <aside className={cn("sticky top-0 hidden h-dvh w-[4.75rem] shrink-0 flex-col px-2 py-3 sm:flex", !compact && "xl:w-64 xl:px-3")} aria-label="メインナビゲーション">
+      <Link href="/" className={cn("mb-2 flex h-12 items-center gap-2.5 rounded-full px-2.5 transition-colors hover:bg-muted", wide && "xl:px-3")} aria-label="Lime2 ホーム">
+        <Brand showName={false} className={wide ? "xl:hidden" : ""} />
+        {wide ? <Brand className="hidden xl:inline-flex" /> : null}
       </Link>
       <nav className="flex flex-col gap-0.5">
         {items.map((item) => {
@@ -155,7 +158,8 @@ function LeftNav() {
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
               className={cn(
-                "relative flex h-12 items-center justify-center gap-4 rounded-full px-3 text-[17px] transition-colors hover:bg-muted xl:justify-start xl:px-4",
+                "relative flex h-12 items-center justify-center gap-4 rounded-full px-3 text-[17px] transition-colors hover:bg-muted",
+                wide && "xl:justify-start xl:px-4",
                 active ? "font-bold" : "font-medium text-foreground/85",
               )}
             >
@@ -167,28 +171,28 @@ function LeftNav() {
                   </span>
                 ) : null}
               </span>
-              <span className="hidden xl:inline">{item.label}</span>
+              {wide ? <span className="hidden xl:inline">{item.label}</span> : null}
             </Link>
           );
         })}
       </nav>
-      <Button size="lg" className="mt-4 hidden w-full xl:inline-flex" onClick={() => openCompose()}>
+      <Button size="lg" className={cn("mt-4 hidden w-full", wide && "xl:inline-flex")} onClick={() => openCompose()}>
         ポストする
       </Button>
-      <Button size="icon" className="mx-auto mt-4 h-12 w-12 xl:hidden" onClick={() => openCompose()} aria-label="ポストする">
+      <Button size="icon" className={cn("mx-auto mt-4 h-12 w-12", wide && "xl:hidden")} onClick={() => openCompose()} aria-label="ポストする">
         <PenLine className="h-5 w-5" aria-hidden />
       </Button>
 
       <div className="mt-auto">
         {ready && !authUser ? (
           <div className="space-y-2">
-            <Button className="hidden w-full xl:inline-flex" variant="outline" onClick={() => openAuth("signin")}>
+            <Button className={cn("hidden w-full", wide && "xl:inline-flex")} variant="outline" onClick={() => openAuth("signin")}>
               ログイン
             </Button>
-            <Button className="hidden w-full xl:inline-flex" variant="secondary" onClick={() => openAuth("signup")}>
+            <Button className={cn("hidden w-full", wide && "xl:inline-flex")} variant="secondary" onClick={() => openAuth("signup")}>
               新規登録
             </Button>
-            <Button className="mx-auto xl:hidden" size="icon" variant="outline" onClick={() => openAuth("signin")} aria-label="ログイン">
+            <Button className={cn("mx-auto", wide && "xl:hidden")} size="icon" variant="outline" onClick={() => openAuth("signin")} aria-label="ログイン">
               <LogIn className="h-5 w-5" aria-hidden />
             </Button>
           </div>
@@ -201,11 +205,11 @@ function LeftNav() {
             className="flex w-full items-center gap-3 rounded-full p-2 text-left transition-colors hover:bg-muted"
           >
             <Avatar user={me} size="sm" />
-            <span className="hidden min-w-0 flex-1 xl:block">
+            <span className={cn("hidden min-w-0 flex-1", wide && "xl:block")}>
               <span className="block truncate text-sm font-bold leading-tight">{me?.name}</span>
               <span className="block truncate text-[13px] text-muted-foreground">@{me?.handle}</span>
             </span>
-            <MoreHorizontal className="mr-1 hidden h-5 w-5 text-muted-foreground xl:block" aria-hidden />
+            <MoreHorizontal className={cn("mr-1 hidden h-5 w-5 text-muted-foreground", wide && "xl:block")} aria-hidden />
           </button>
         ) : null}
       </div>
@@ -335,7 +339,7 @@ function MobileNav() {
   const { me, authUser, openAuth, signOut } = useApp();
   const [moreOpen, setMoreOpen] = useState(false);
   const bottom = items.slice(0, 4);
-  const moreActive = ["/bookmarks", "/lists", "/settings", "/terms", "/privacy", "/cookies", "/accessibility", "/about"].some((p) => pathname.startsWith(p)) || (!!me && pathname.startsWith(`/u/${me.handle}`));
+  const moreActive = ["/bookmarks", "/lists", "/code", "/settings", "/terms", "/privacy", "/cookies", "/accessibility", "/about"].some((p) => pathname.startsWith(p)) || (!!me && pathname.startsWith(`/u/${me.handle}`));
   const row = "flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors hover:bg-muted";
   return (
     <>
@@ -441,7 +445,24 @@ function MobileNav() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { openCompose } = useApp();
   const pathname = usePathname();
-  const hideFab = pathname.startsWith("/messages");
+  const isCode = pathname === "/code" || pathname.startsWith("/code/");
+  const hideFab = pathname.startsWith("/messages") || isCode;
+
+  if (isCode) {
+    return (
+      <div className="flex h-dvh">
+        <a href="#main" className="sr-only z-[70] rounded-full bg-secondary px-4 py-2 text-secondary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4">
+          メインコンテンツへ移動
+        </a>
+        <LeftNav compact />
+        <main id="main" className="h-dvh min-w-0 flex-1 border-l bg-background pb-14 sm:pb-0">
+          {children}
+        </main>
+        <MobileNav />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-[80rem] justify-center">
       <a href="#main" className="sr-only z-[70] rounded-full bg-secondary px-4 py-2 text-secondary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4">

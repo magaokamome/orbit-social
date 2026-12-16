@@ -1,17 +1,20 @@
+"use client";
+
 import { Route, Routes } from "react-router-dom";
-import HomePage from "./app/page";
-import ExplorePage from "./app/explore/page";
-import PostDetailPage from "./app/post/[id]/page";
-import ProfilePage from "./app/u/[handle]/page";
-import ConnectionsPage from "./app/u/[handle]/[kind]/page";
-import NotificationsPage from "./app/notifications/page";
-import MessagesPage from "./app/messages/page";
-import BookmarksPage from "./app/bookmarks/page";
-import ListsPage from "./app/lists/page";
-import ListDetailPage from "./app/lists/[id]/page";
-import SettingsPage from "./app/settings/page";
-import LegalPage from "./app/[slug]/page";
-import NotFoundPage from "./app/not-found";
+import HomePage from "@/views/home";
+import ExplorePage from "@/views/explore/page";
+import PostDetailPage from "@/views/post/[id]/page";
+import ProfilePage from "@/views/u/[handle]/page";
+import ConnectionsPage from "@/views/u/[handle]/[kind]/page";
+import NotificationsPage from "@/views/notifications/page";
+import MessagesPage from "@/views/messages/page";
+import BookmarksPage from "@/views/bookmarks/page";
+import ListsPage from "@/views/lists/page";
+import ListDetailPage from "@/views/lists/[id]/page";
+import SettingsPage from "@/views/settings/page";
+import CodePage from "@/views/code/page";
+import LegalPage from "@/views/[slug]/page";
+import NotFoundPage from "@/views/not-found";
 
 export default function AppRoutes() {
   return (
@@ -27,6 +30,7 @@ export default function AppRoutes() {
       <Route path="/lists" element={<ListsPage />} />
       <Route path="/lists/:id" element={<ListDetailPage />} />
       <Route path="/settings" element={<SettingsPage />} />
+      <Route path="/code" element={<CodePage />} />
       <Route path="/:slug" element={<LegalPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

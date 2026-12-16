@@ -1,10 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-// publishable key は公開用です。secret / service_role キーは絶対にブラウザへ置かないでください。
-const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL ?? "https://rwcsylijgplezbtpuicn.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_IlmiyXzRFEq66c8kifAESg_nphbhmYE";
+// Publishable key はブラウザ公開用です。secret / service_role キーは置かないでください。
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "https://rwcsylijgplezbtpuicn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_IlmiyXzRFEq66c8kifAESg_nphbhmYE";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
