@@ -50,7 +50,9 @@ jobs:
           rm -f .github/lime2-redesign-source.tar.gz .github/lime2-redesign-source.tar.gz.part-*
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          # The GitHub Actions token is intentionally not granted the special
+          # workflows permission. Keep the workflow definition out of this commit.
+          git add -A -- . ':(exclude).github/workflows/**'
           if git diff --cached --quiet; then
             echo "No published file changes."
             exit 0
