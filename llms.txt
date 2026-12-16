@@ -1,17 +1,17 @@
 # Lime2
 
-> Lime2はTwitter風の操作感を持つSNS型Webアプリケーションです。
+> Lime2は、日々の出来事や興味のあることを共有し、人とつながるSNSです。
 
 ## サイト
 - https://magaokamome.github.io/orbit-social/
 
-## データ構成
-プロフィール、投稿、返信、フォロー、いいね、リポスト、ブックマーク、通知、DM、リスト、通報、ミュート、投票はSupabase PostgreSQLに保存します。ブラウザ内のJSONファイルやlocalStorageをデータの正本として使用しません。
+## データ
+プロフィール、投稿、返信、フォロー、いいね、リポスト、ブックマーク、通知、DM、リスト、通報、ミュート、投票は既存のSupabase PostgreSQLに保存します。ブラウザ内のJSONファイルやlocalStorageをデータの正本として使用しません。
 
 ## 技術構成
-- フロントエンド: GitHub Pages（静的HTML/CSS/JavaScript）
-- DB・認証・リアルタイム: Supabase
-- 画像ファイルのアップロード・保存: 無効
-- APIクライアント: Supabase JavaScript SDK（publishable key）
+- フロントエンド: Vite + React + TypeScript + Tailwind CSS（GitHub Pages向け静的SPA）
+- DB・認証・RPC: Supabase
+- クライアント接続: Supabase JavaScript SDK（公開用publishable key）
+- 画像のアップロード・保存: 既存Supabase Storage設定を利用
 
-初期プロフィールと投稿には架空のデモデータを含みます。
+初期表示には既存DBのデモデータを含みます。
